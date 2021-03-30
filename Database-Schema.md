@@ -10,6 +10,9 @@ Database Schema
 | id | Integer| Pk, not null   |
 | username | varchar | not null, unique |
 | hashedPassword | varchar | not Null|
+<br>
+
+* Sequelize `hasMany` `Decks` association
 
 # `Decks`
 | Column Name | Data Type | Details     |
@@ -18,6 +21,11 @@ Database Schema
 | name      |    varchar(60)   |  not null  |
 | commander_id     |    Integer   | not null  |
 | user_id     |    Integer   | not null  |
+<br>
+
+* Sequelize `belongsTo` `Users` association
+* Sequelize `hasOne` `Comments` association
+* Sequelize `belongsToMany` `Cards` through `DeckCards` as `deck_id` association
 
 # `Cards`
 | Column Name | Data Type | Details     |
@@ -31,10 +39,17 @@ Database Schema
 | color_identity      |    array   |  not null  |
 | type      |    array   |  not null  |
 | isLegal      |    boolean  |  not null  |
+<br>
 
-# `Cards`
+* Sequelize `belongsToMany` `Decks` through `DeckCards` as `card_id` association
+* Sequelize `belongsTo` `Decks` association as `commander_id`
+
+# `DeckCards`
 | Column Name | Data Type | Details     |
 | :---:        |    :----:   |          :---: |
 | id      |    Integer   |   Pk, not null  |
 | deck_id      |    Integer   |  not null  |
 | card_id      |    Integer   |  not null  |
+
+* Sequelize `hasMany` `Decks` association
+* Sequelize `hasMany` `Cards` association
